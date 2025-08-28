@@ -5,25 +5,23 @@ namespace e282486518\LaravelCn2Tw;
 class TranslateHelper
 {
 
+    private static array $_dict;
+
     /**
      * 简体中文转繁体中文（高效版）
      *
      * 使用方式:
-     * $map = StringHelper::addMapFile();
-     * $str = StringHelper::cn2tw('这里是测试的简体中文转化成繁体', $map)
+     * $str = TranslateHelper::cn2tw('这里是测试的简体中文转化成繁体')
      *
      * @param string $str 简体字符串
-     * @param array|null $map 简繁映射数组
      * @return string 繁体字符串
      */
-    public static function cn2tw(string $str, array $map = null): string
+    public static function cn2tw(string $str): string
     {
         if (empty($str)) {
             return '';
         }
-        if (empty($map)) {
-            $map = self::addMapFile();
-        }
+        self::addMapFile();
         // 按字符拆分简体字符串（支持 UTF-8）
         $chars = mb_str_split($str, 1, 'UTF-8');
         $traditional = '';
@@ -31,8 +29,8 @@ class TranslateHelper
         // 逐字符转换
         foreach ($chars as $char) {
             // 只对简体中文字符进行映射表查询
-            if (self::isChineseChar($char) && isset($map[$char])) {
-                $traditional .= $map[$char];
+            if (self::isChineseChar($char) && isset(self::$_dict[$char])) {
+                $traditional .= self::$_dict[$char];
             } else {
                 $traditional .= $char;
             }
@@ -60,9 +58,11 @@ class TranslateHelper
         );
     }
 
-    public static function addMapFile () 
+    public static function addMapFile()
     {
-        return require_once 'dict_cn2tw.php';
+        if (empty(self::$_dict)) {
+            self::$_dict = require('dict_cn2tw.php');
+        }
     }
 
 }
