@@ -1,0 +1,22 @@
+{
+    "name": "e282486518/laravel-cn2tw",
+    "description": "简体转繁体, 一个个字替换",
+    "type": "library",
+    "require": {
+        "php": "^7.2|^8.0"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "e282486518",
+            "email": "phphome@qq.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "e282486518\\LaravelCn2Tw\\": "src"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
